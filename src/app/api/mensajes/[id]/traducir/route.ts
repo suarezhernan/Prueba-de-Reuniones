@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase/client";
-import { traducirTexto, TraduccionNoConfigurada } from "@/lib/gemini";
+import { traducirTexto, IaNoConfigurada } from "@/lib/gemini";
 import { etiquetaIdioma } from "@/lib/idiomas";
 
 export async function POST(_request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -47,7 +47,7 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
         .insert({ mensaje_id: id, idioma, texto_traducido: texto });
       if (!error) realizadas += 1;
     } catch (err) {
-      if (err instanceof TraduccionNoConfigurada) {
+      if (err instanceof IaNoConfigurada) {
         return NextResponse.json({ configurada: false, realizadas, pendientes: pendientes.length });
       }
       // Si falla la traducción de un idioma puntual, seguimos con los demás.

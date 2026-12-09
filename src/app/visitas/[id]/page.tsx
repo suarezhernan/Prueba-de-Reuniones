@@ -121,6 +121,7 @@ function VisitaDetalle() {
       <p style={{ marginTop: "0.75rem", display: "flex", gap: "1rem" }}>
         <Link href={`/visitas/${id}/agenda`}>Ver agenda →</Link>
         <Link href={`/visitas/${id}/chat`}>Ir al chat →</Link>
+        <Link href={`/visitas/${id}/minutas`}>Ver minutas →</Link>
       </p>
 
       <h2 style={{ fontSize: "1.1rem", marginTop: "2rem" }}>Participantes</h2>
