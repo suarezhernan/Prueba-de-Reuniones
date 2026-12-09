@@ -118,10 +118,11 @@ function VisitaDetalle() {
         {visita.estado === "abierta" ? "Abierta" : "Cerrada"}
       </p>
 
-      <p style={{ marginTop: "0.75rem", display: "flex", gap: "1rem" }}>
+      <p style={{ marginTop: "0.75rem", display: "flex", gap: "1rem", flexWrap: "wrap" }}>
         <Link href={`/visitas/${id}/agenda`}>Ver agenda →</Link>
         <Link href={`/visitas/${id}/chat`}>Ir al chat →</Link>
         <Link href={`/visitas/${id}/minutas`}>Ver minutas →</Link>
+        <Link href={`/visitas/${id}/tareas`}>Próximos pasos →</Link>
       </p>
 
       <h2 style={{ fontSize: "1.1rem", marginTop: "2rem" }}>Participantes</h2>

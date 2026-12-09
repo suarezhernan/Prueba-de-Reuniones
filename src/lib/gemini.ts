@@ -87,3 +87,14 @@ export async function generarMinutaDesdeNotas(notas: string): Promise<MinutaGene
 
   return { resumen, acuerdos };
 }
+
+export async function generarResumenFinal(contexto: string): Promise<string> {
+  const prompt =
+    `Sos un asistente que resume, para la empresa, cómo salió una visita de proveedores ` +
+    `extranjeros. A partir de la información de abajo (agenda, minutas y tareas registradas), ` +
+    `escribí un resumen ejecutivo en español, en 3 a 6 párrafos cortos, que cubra: qué se logró, ` +
+    `qué quedó pendiente y cuáles son los próximos pasos. Escribilo en prosa clara, sin títulos ni ` +
+    `markdown.\n\n${contexto}`;
+
+  return llamarGemini(prompt);
+}
