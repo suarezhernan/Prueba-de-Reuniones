@@ -118,6 +118,10 @@ function VisitaDetalle() {
         {visita.estado === "abierta" ? "Abierta" : "Cerrada"}
       </p>
 
+      <p style={{ marginTop: "0.75rem" }}>
+        <Link href={`/visitas/${id}/agenda`}>Ver agenda →</Link>
+      </p>
+
       <h2 style={{ fontSize: "1.1rem", marginTop: "2rem" }}>Participantes</h2>
 
       <form
@@ -136,8 +140,8 @@ function VisitaDetalle() {
           />
         </div>
 
-        <div style={{ display: "flex", gap: "0.75rem" }}>
-          <div className="field" style={{ flex: 1 }}>
+        <div className="fila">
+          <div className="field">
             <label htmlFor="tipo">Tipo</label>
             <select id="tipo" value={tipo} onChange={(e) => setTipo(e.target.value as "interno" | "proveedor")}>
               <option value="proveedor">Proveedor (visitante)</option>
@@ -145,7 +149,7 @@ function VisitaDetalle() {
             </select>
           </div>
 
-          <div className="field" style={{ flex: 1 }}>
+          <div className="field">
             <label htmlFor="idioma">Idioma</label>
             <select id="idioma" value={idioma} onChange={(e) => setIdioma(e.target.value)}>
               {IDIOMAS.map((i) => (

@@ -101,8 +101,8 @@ export default function VisitasPage() {
           />
         </div>
 
-        <div style={{ display: "flex", gap: "0.75rem" }}>
-          <div className="field" style={{ flex: 1 }}>
+        <div className="fila">
+          <div className="field">
             <label htmlFor="inicio">Fecha de inicio</label>
             <input
               id="inicio"
@@ -112,7 +112,7 @@ export default function VisitasPage() {
               required
             />
           </div>
-          <div className="field" style={{ flex: 1 }}>
+          <div className="field">
             <label htmlFor="fin">Fecha de fin</label>
             <input
               id="fin"
